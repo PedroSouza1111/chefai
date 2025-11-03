@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <th:block th:replace="~{fragments/_header :: header-css}"></th:block>
+
+    <title>Minhas Receitas - Chef AI</title>
+</head>
+
+<body>
+    <main class="container">
+        <h1>Chef AI - Minhas Receitas</h1>
+
+        <a href="/receitas/nova" role="button">Adicionar Nova Receita</a>
+
+        <hr>
+
+        <h2>Receitas Salvas</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Título</th>
+                    <th scope="col">Descrição</th>
+                    <th scope="col">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="receita : ${listaDeReceitas}">
+                    <td th:text="${receita.titulo}">Bolo de Chocolate</td>
+                    <td th:text="${receita.descricao}">O melhor bolo do mundo</td>
+                    <td>
+                        <a th:href="@{/receitas/detalhe/{id}(id=${receita.id})}">Ver Detalhes</a>
+                        |
+                        <a th:href="@{/receitas/deletar/{id}(id=${receita.id})}"
+                            onclick="return confirm('Tem certeza que deseja excluir esta receita?');" class="secondary">
+                            Deletar
+                        </a>
+                    </td>
+                </tr>
+                <tr th:if="${listaDeReceitas.isEmpty()}">
+                    <td colspan="3">Nenhuma receita cadastrada.</td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+
+    <th:block th:replace="~{fragments/_footer :: footer}"></th:block>
+
+</body>
+
+</html>

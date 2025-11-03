@@ -1,0 +1,23 @@
+# Define a versão do Docker Compose
+version: '3.8'
+
+services:
+  # Define o serviço do banco de dados (demos o nome 'postgres-db')
+  postgres-db:
+    image: postgres:15-alpine  # Usa a imagem oficial do PostgreSQL 15
+    container_name: chefai-postgres
+    ports:
+      # Expõe a porta 5432 do contêiner para a porta 5432 da sua máquina
+      - "5432:5432"
+    environment:
+      # Define as variáveis de ambiente para o banco de dados
+      - POSTGRES_USER=chefai_user
+      - POSTGRES_PASSWORD=pedro0990
+      - POSTGRES_DB=chefai
+    volumes:
+      # Garante que os dados do banco persistam mesmo se o contêiner parar
+      - postgres_data:/var/lib/postgresql/data
+
+# Define o volume nomeado para persistir os dados
+volumes:
+  postgres_data:

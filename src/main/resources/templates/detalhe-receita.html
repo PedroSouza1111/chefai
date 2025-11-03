@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <div th:replace="~{fragments/_header :: header-css}"></div>
+    <title>Detalhes da Receita - Chef AI</title>
+</head>
+
+<body>
+    <main class="container">
+
+        <article>
+            <div th:object="${receita}">
+                <h1 th:text="*{titulo}">Título da Receita</h1>
+                <p><strong>Descrição:</strong> <span th:text="*{descricao}">Descrição aqui.</span></p>
+
+                <h3>Modo de Preparo</h3>
+                <p style="white-space: pre-line;" th:text="*{modoDePreparo}">
+                    Modo de preparo aqui...
+                </p>
+            </div>
+        </article>
+
+        <article>
+            <header>
+                <strong>🤖 Assistente Chef AI</strong>
+            </header>
+
+            <form th:action="@{/receitas/ia/sugerir/{id}(id=${receita.id})}" method="post">
+                <label for="tipoSugestao">O que você gostaria de fazer?</label>
+                <select id="tipoSugestao" name="tipoSugestao">
+                    <option value="harmonização (um vinho ou cerveja)">Sugerir Harmonização</option>
+                    <option value="variação vegana">Tornar Vegana</option>
+                    <option value="variação sem glúten">Tornar Sem Glúten</option>
+                    <option value="acompanhamento">Sugerir Acompanhamento</option>
+                </select>
+                <button type="submit">Perguntar ao AI</button>
+            </form>
+
+            <div th:if="${sugestaoIA}">
+                <article>
+                    <header>💡 Sugestão do Chef AI:</header>
+                    <p style="white-space: pre-line;" th:text="${sugestaoIA}"></p>
+                </article>
+            </div>
+        </article>
+
+        <h2>Ingredientes</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Nome</th>
+                    <th scope="col">Qtd</th>
+                    <th scope="col">Unidade</th>
+                    <th scope="col">Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="ing : ${receita.ingredientes}">
+                    <td th:text="${ing.nome}">Alho</td>
+                    <td th:text="${ing.quantidade}">2</td>
+                    <td th:text="${ing.unidadeDeMedida}">dentes</td>
+                    <td>
+                        <a th:href="@{/receitas/ingrediente/deletar/{id}(id=${ing.id})}" class="secondary">
+                            Deletar
+                        </a>
+                    </td>
+                </tr>
+                <tr th:if="${receita.ingredientes.isEmpty()}">
+                    <td colspan="4">Nenhum ingrediente adicionado.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Adicionar Ingrediente</h2>
+        <form th:action="@{/receitas/ingrediente/salvar/{id}(id=${receita.id})}" th:object="${novoIngrediente}"
+            method="post">
+
+            <div class="grid">
+                <div>
+                    <label for="nome">Nome:</label>
+                    <input type="text" id="nome" th:field="*{nome}">
+                </div>
+                <div>
+                    <label for="qtd">Qtd:</label>
+                    <input type="text" id="qtd" th:field="*{quantidade}">
+                </div>
+                <div>
+                    <label for="unidade">Unidade:</label>
+                    <input type="text" id="unidade" th:field="*{unidadeDeMedida}">
+                </div>
+            </div>
+            <button type="submit">Adicionar</button>
+        </form>
+
+        <hr>
+        <a href="/receitas" role="button" class="outline">Voltar para a Lista</a>
+
+    </main>
+
+    <div th:replace="~{fragments/_footer :: footer}"></div>
+
+</body>
+
+</html>
