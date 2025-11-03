@@ -11,13 +11,13 @@ services:
       - "5432:5432"
     environment:
       # Define as variáveis de ambiente para o banco de dados
-      - POSTGRES_USER=chefai_user
-      - POSTGRES_PASSWORD=pedro0990
-      - POSTGRES_DB=chefai
+      - POSTGRES_USER=${DB_USERNAME}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_DB=${DB_NAME}
     volumes:
       # Garante que os dados do banco persistam mesmo se o contêiner parar
-      - postgres_data:/var/lib/postgresql/data
+      - chefai_data:/var/lib/postgresql/data
 
 # Define o volume nomeado para persistir os dados
 volumes:
-  postgres_data:
+  chefai_data:
